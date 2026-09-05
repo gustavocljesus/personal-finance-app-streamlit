@@ -1,0 +1,58 @@
+erDiagram
+    CARTAO ||--o{ COMPRA : "possui"
+    CARTAO ||--o{ ASSINATURA : "possui"
+    CATEGORIA ||--o{ COMPRA : "classifica"
+    CATEGORIA ||--o{ ASSINATURA : "classifica"
+    CATEGORIA ||--o{ DESPESA : "classifica"
+
+    INVESTIMENTO {
+        int investimento_id PK
+        decimal valor
+        date data
+    }
+
+    CARTAO {
+        int cartao_id PK
+        varchar(255) instituicao
+        int data_fechamento
+    }
+
+    CATEGORIA {
+        int categoria_id PK
+        varchar(255) nome
+    }
+
+    COMPRA {
+        int compra_id PK
+        int cartao_id FK
+        varchar(255) descricao
+        int categoria_id FK
+        decimal valor_total
+        int num_parcelas
+        date data_compra
+        date primeira_fatura
+    }
+
+    ASSINATURA {
+        int assinatura_id PK
+        int cartao_id FK
+        varchar(255) descricao
+        int categoria_id FK
+        decimal valor
+        date data_inicio
+        date data_fim
+    }
+
+    DESPESA {
+        int despesa_id PK
+        varchar(255) descricao
+        int categoria_id FK
+        decimal valor
+        date data_pagamento
+    }
+
+    RENDA {
+        int renda_id PK
+        decimal valor
+        date data
+    }
