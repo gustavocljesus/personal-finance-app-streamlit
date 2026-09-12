@@ -20,6 +20,7 @@ CREATE TABLE compra (
     numero_parcelas INT NOT NULL,
         CHECK (numero_parcelas > 0),
     data_compra DATE NOT NULL,
+        CHECK (primeira_fatura >= data_compra),
     primeira_fatura DATE NOT NULL,
 
     FOREIGN KEY (cartao_id)
