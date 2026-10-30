@@ -62,12 +62,23 @@ CREATE TABLE despesa (
             ON DELETE RESTRICT
 );
 
+CREATE TABLE ativo (
+    ativo_id SMALLINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL,
+    tipo VARCHAR(50) NOT NULL 
+);
 
-CREATE TABLE investimento (
-    investimento_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE movimentacao_investimento (
+    movimentacao_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    ativo_id SMALLINT UNSIGNED NOT NULL,
+    tipo ENUM('aporte', 'resgate') NOT NULL,
     valor DECIMAL(10, 2) NOT NULL,
         CHECK (valor > 0),
-    data DATE NOT NULL
+    data DATE NOT NULL,
+
+    FOREIGN KEY (ativo_id)
+        REFERENCES ativo (ativo_id)
+            ON DELETE RESTRICT
 );
 
 CREATE TABLE renda (
