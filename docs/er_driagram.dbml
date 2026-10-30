@@ -1,0 +1,98 @@
+Enum "movimentacao_investimento_tipo_enum" {
+  "aporte"
+  "resgate"
+}
+
+Table "cartao" {
+  "cartao_id" TINYINT [pk, increment]
+  "instituicao" VARCHAR(255) [not null]
+  "data_fechamento" INT [not null, check: `data_fechamento BETWEEN 1 AND 31`]
+}
+
+Table "categoria" {
+  "categoria_id" TINYINT [pk, increment]
+  "nome" VARCHAR(255) [not null]
+}
+
+Table "compra" {
+  "compra_id" INT [pk, increment]
+  "cartao_id" TINYINT [not null]
+  "descricao" VARCHAR(255) [not null]
+  "categoria_id" TINYINT [not null]
+  "valor_total" DECIMAL(10,2) [not null]
+  "numero_parcelas" INT [not null]
+  "data_compra" DATE [not null]
+  "primeira_fatura" DATE [not null]
+
+  Checks {
+    `valor_total > 0`
+    `numero_parcelas > 0`
+    `primeira_fatura >= data_compra`
+  }
+}
+
+Table "assinatura" {
+  "assinatura_id" TINYINT [pk, increment]
+  "cartao_id" TINYINT [not null]
+  "descricao" VARCHAR(255) [not null]
+  "categoria_id" TINYINT [not null]
+  "valor" DECIMAL(10,2) [not null]
+  "data_inicio" DATE [not null]
+  "data_fim" DATE
+
+  Checks {
+    `valor > 0`
+  }
+}
+
+Table "despesa" {
+  "despesa_id" SMALLINT [pk, increment]
+  "descricao" VARCHAR(255) [not null]
+  "categoria_id" TINYINT [not null]
+  "valor" DECIMAL(10,2) [not null]
+  "data_pagamento" DATE [not null]
+
+  Checks {
+    `valor > 0`
+  }
+}
+
+Table "ativo" {
+  "ativo_id" SMALLINT [pk, increment]
+  "nome" VARCHAR(255) [not null]
+  "tipo" VARCHAR(50) [not null]
+}
+
+Table "movimentacao_investimento" {
+  "movimentacao_id" INT [pk, increment]
+  "ativo_id" SMALLINT [not null]
+  "tipo" movimentacao_investimento_tipo_enum [not null]
+  "valor" DECIMAL(10,2) [not null]
+  "data" DATE [not null]
+
+  Checks {
+    `valor > 0`
+  }
+}
+
+Table "renda" {
+  "renda_id" INT [pk, increment]
+  "valor" DECIMAL(10,2) [not null]
+  "data" DATE [not null]
+
+  Checks {
+    `valor > 0`
+  }
+}
+
+Ref:"cartao"."cartao_id" <? "compra"."cartao_id" [delete: restrict]
+
+Ref:"categoria"."categoria_id" <? "compra"."categoria_id" [delete: restrict]
+
+Ref:"cartao"."cartao_id" <? "assinatura"."cartao_id" [delete: restrict]
+
+Ref:"categoria"."categoria_id" <? "assinatura"."categoria_id" [delete: restrict]
+
+Ref:"categoria"."categoria_id" <? "despesa"."categoria_id" [delete: restrict]
+
+Ref:"ativo"."ativo_id" <? "movimentacao_investimento"."ativo_id" [delete: restrict]
