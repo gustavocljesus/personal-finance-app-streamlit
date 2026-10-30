@@ -15,7 +15,7 @@ services:
 
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./sql/ddl/create_table.sql:/docker-entrypoint-initdb.d/init.sql
     
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
