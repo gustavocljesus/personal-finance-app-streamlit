@@ -9,3 +9,8 @@ dependencies = [
     "pymysql>=1.2.0",
     "sqlalchemy>=2.0.52",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
