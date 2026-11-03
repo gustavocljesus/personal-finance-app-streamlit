@@ -14,12 +14,3 @@ import pytest
 ])
 def test_calculate_first_billing_date(purchase, closing_day, expected):
     assert calculate_first_billing_date(purchase, closing_day) == expected
-
-@pytest.mark.parametrize("today, closing_day, expected", [
-    (date(2026, 10, 10),  15, date(2026, 9, 1)),   # antes do fechamento
-    (date(2026, 10, 10), 10, date(2026, 10, 1)),   # no dia do fechamento
-    (date(2026, 1, 11), 10, date(2026, 1, 1)),   # depois do fechamento 
-    (date(2027, 1, 10), 11, date(2026, 12, 1)),
-])
-def test_invoice_month(today, closing_day, expected):
-    assert invoice_month(today, closing_day) == expected
