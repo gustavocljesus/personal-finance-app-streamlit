@@ -5,6 +5,7 @@ from app.models.cartao import Cartao
 from app.models.categoria import Categoria
 from app.services.billing import calculate_first_billing_date
 from datetime import date
+from collections.abc import Sequence
 
 def insert_purchase(session: Session, *, cartao_id, descricao, categoria_id,
           valor_total, numero_parcelas, data_compra) -> Compra:
@@ -25,7 +26,10 @@ def insert_purchase(session: Session, *, cartao_id, descricao, categoria_id,
 
     return compra
 
-def list_purchases(session: Session, reference: date, cartao_id: int | None = None):
+def list_purchases(session: Session, reference: date, cartao_ids: Sequence[int] | None = None):
+    if cartao_ids is not None and not cartao_ids:
+        return []
+    
     ref_idx = reference.year * 12 + reference.month
     first = _month_idx(Compra.primeira_fatura)
     
@@ -43,8 +47,8 @@ def list_purchases(session: Session, reference: date, cartao_id: int | None = No
         .join(Cartao, Compra.cartao_id == Cartao.cartao_id)
         .where(first <= ref_idx, ref_idx < first + Compra.numero_parcelas)
     )
-    if cartao_id is not None:
-        stmt = stmt.where(Compra.cartao_id == cartao_id)
+    if cartao_ids is not None:
+        stmt = stmt.where(Compra.cartao_id.in_(cartao_ids))
 
     return session.execute(stmt).all()
 
