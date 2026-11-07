@@ -1,5 +1,5 @@
 from datetime import date 
-from app.services.billing import calculate_first_billing_date, invoice_month
+from app.services.billing import calculate_first_billing_date
 import pytest
 
 @pytest.mark.parametrize("purchase, closing_day, expected", [
