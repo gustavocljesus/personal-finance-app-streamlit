@@ -14,4 +14,10 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
+    "testcontainers[mysql]>=4.15.0",
+]
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: tests that need Docker (MySQL via testcontainers)", 
 ]
