@@ -31,3 +31,9 @@ def calculate_value_installment(df: pd.DataFrame) -> pd.DataFrame:
     df["valor"] = (df["valor_total"].astype(float) / df["numero_parcelas"]).round(2) 
 
     return df
+
+def calculate_total_month(df: pd.DataFrame) -> float:
+    if df.empty:
+        return 0.0
+
+    return df["valor"].sum()
