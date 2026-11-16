@@ -7,7 +7,7 @@ from app.database.base import Base
 class Despesa(Base):
     __tablename__ = "despesa"
     __table_args__ = (
-        CheckConstraint("valor > 0", name="ck_despesa_valor")
+        CheckConstraint("valor > 0", name="ck_despesa_valor"),
     )
 
     despesa_id: Mapped[int] = mapped_column(SmallInteger, primary_key=True, autoincrement=True)
