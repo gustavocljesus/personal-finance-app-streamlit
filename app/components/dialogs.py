@@ -7,6 +7,7 @@ from app.repositories.cartao_repository import insert_card, list_cards
 from app.repositories.categoria_repository import insert_category, list_categories
 from app.repositories.despesa_repository import insert_expense
 from app.repositories.assinatura_repository import insert_subscription
+from app.repositories.renda_repository import insert_income
 
 @st.dialog("Cadastre sua compra")
 def modal_insert_purchase():
@@ -178,6 +179,33 @@ def modal_insert_expense():
             except Exception as e:
                 st.error(f"Erro ao cadastrar despesa: {e}")
 
+@st.dialog("Cadastre sua renda")
+def modal_insert_income():
+    value = st.number_input(
+        "Valor da renda",
+        min_value=0.01,
+        value=None,
+        step=0.01,
+        format="%.2f"
+    )
+    date = st.date_input("Data da renda", value=None, format="DD/MM/YYYY")
+
+    if st.button("Cadastrar"):
+        if not value:
+            st.error("Valor da renda é obrigatório.")
+        elif not date:
+            st.error("Data da renda é obrigatória.")
+        else:
+            try:
+                with get_session() as session:
+                    insert_income(
+                        session,
+                        valor=Decimal(str(value)),
+                        data=date
+                    )
+                st.success("Renda cadastrada com sucesso!")
+            except Exception as e:
+                st.error(f"Erro ao cadastrar a renda: {e}")
 
 def _options_selectbox(option: str) -> int | None:
     with get_session() as session:
@@ -198,4 +226,3 @@ def _options_selectbox(option: str) -> int | None:
         index=None,
         format_func=options.get
     )
-

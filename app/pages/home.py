@@ -6,6 +6,7 @@ from app.transforms.totals import build_month_breakdown
 from app.services.purchases import load_purchases
 from app.services.subscriptions import load_subscriptions
 from app.services.expenses import load_expenses
+from app.services.income import load_monthly_income
 
 
 st.write("Cadastro de Compras")
@@ -39,10 +40,12 @@ frames = {
 }
 
 total = build_month_breakdown(frames)["valor"].sum()
+income = load_monthly_income(date_filter)
+balance = income - total
 
 total_month.metric("Total do mês", f"R$ {total:.2f}", delta=None)
-monthly_income.metric("Saldo Inicial", f"R$ 100.00", delta=None)
-current_balance.metric("Saldo Atual", f"R$ 50.00", delta=None)
+monthly_income.metric("Saldo Inicial", f"R$ {income:.2f}", delta=None)
+current_balance.metric("Saldo Atual", f"R$ {balance:.2f}", delta=None)
 st.write("### Compras")
 
 st.dataframe(frames["Purchases"], hide_index=True)

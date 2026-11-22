@@ -1,5 +1,5 @@
 import streamlit as st
-from app.components.dialogs import modal_insert_card, modal_insert_category
+from app.components.dialogs import modal_insert_card, modal_insert_category, modal_insert_income
 
 pages = {
     "Páginas": [
@@ -22,6 +22,11 @@ with st.sidebar:
         type="tertiary"
     ):
         modal_insert_category()
+    if st.button(
+        "Renda",
+        type="tertiary"
+    ):
+        modal_insert_income()
 
 pg = st.navigation(pages)
 pg.run()    
