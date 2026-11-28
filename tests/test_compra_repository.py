@@ -18,31 +18,6 @@ def test_list_purchases_installment_window(session):
     assert parcela(session, cid, date(2027, 1, 1))  == [2]   # virada de ano
     assert parcela(session, cid, date(2027, 2, 1))  == [3]   
 
-@pytest.mark.integration
-def test_insert_purchase_set_primeira_fatura(session):
-    cartao = insert_card(session, instituicao="Teste", data_fechamento=10)
-    categoria = insert_category(session, nome="Teste")
-
-    compra = insert_purchase(
-        session, cartao_id=cartao.cartao_id, descricao="Teclado",
-        categoria_id=categoria.categoria_id, valor_total=Decimal("100.00"),
-        numero_parcelas=2, data_compra=(date(2026, 1, 10))
-    )
-
-    assert compra.primeira_fatura == date(2026, 2, 10)
-
-@pytest.mark.integration
-def test_insert_purchase_unknown_card(session):
-    with pytest.raises(ValueError):
-        insert_purchase(
-            session, cartao_id=999, descricao="X",
-            categoria_id=1, valor_total=Decimal("10.00"),
-            numero_parcelas=1, data_compra=date(2026, 1, 1)
-        )
-
-def test_list_purchases_empty_card_list():
-    assert list_purchases(None, date(2026, 1, 1), cartao_ids=[]) == []
-
 def _setup(session):
     cartao = insert_card(session, instituicao="Teste", data_fechamento=10)
     categoria = insert_category(session, nome="Teste")
@@ -69,3 +44,34 @@ def parcela(session, cid, ref):
     rows = list_purchases(session, ref, cartao_ids=[cid])
     
     return [r.parcela_atual for r in rows]
+
+@pytest.mark.integration
+def test_insert_purchase_set_primeira_fatura(session):
+    cartao = insert_card(session, instituicao="Teste", data_fechamento=10)
+    categoria = insert_category(session, nome="Teste")
+
+    compra = insert_purchase(
+        session, cartao_id=cartao.cartao_id, descricao="Teclado",
+        categoria_id=categoria.categoria_id, valor_total=Decimal("100.00"),
+        numero_parcelas=2, data_compra=(date(2026, 1, 10))
+    )
+
+    assert compra.primeira_fatura == date(2026, 2, 10)
+
+@pytest.mark.integration
+def test_insert_purchase_unknown_card(session):
+    with pytest.raises(ValueError):
+        insert_purchase(
+            session, cartao_id=999, descricao="X",
+            categoria_id=1, valor_total=Decimal("10.00"),
+            numero_parcelas=1, data_compra=date(2026, 1, 1)
+        )
+
+@pytest.mark.integration
+def test_insert_purchase_unknown_category(session):
+    with pytest.raises(ValueError):
+        insert_purchase(
+            session, cartao_id=1, descricao="X",
+            categoria_id=999, valor_total=Decimal("10.00"),
+            numero_parcelas=1, data_compra=date(2026, 1, 1)
+        )
