@@ -7,6 +7,7 @@ from app.services.purchases import load_purchases
 from app.services.subscriptions import load_subscriptions
 from app.services.expenses import load_expenses
 from app.services.income import load_monthly_income
+from app.charts.totals import values_by_card, monthly_breakdown
 
 
 st.write("Cadastro de Compras")
@@ -59,3 +60,15 @@ with df_subscription:
 with df_expense:
     st.write("### Despesas")
     st.dataframe(frames["Expenses"], hide_index=True)
+
+# Charts
+st.plotly_chart(
+    values_by_card([frames["Purchases"], frames["Subscriptions"], frames["Expenses"]]),
+    config={"responsive": True},
+
+)
+
+st.plotly_chart(
+    monthly_breakdown(frames),
+    config={"responsive": True},
+)
