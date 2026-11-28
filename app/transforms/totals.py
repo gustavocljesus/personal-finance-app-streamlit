@@ -3,6 +3,8 @@ import pandas as pd
 def build_month_breakdown(frames: dict[str, pd.DataFrame]) -> pd.DataFrame:
     totals = calculate_totals(frames)
 
+    totals["tipo"] = totals["tipo"].replace({"Purchases": "Compras", "Subscriptions": "Assinaturas", "Expenses": "Despesas"})
+
     return calculate_percentages(totals)
 
 def calculate_totals(frames: dict[str, pd.DataFrame]) -> pd.DataFrame:
@@ -42,6 +44,8 @@ def calculate_total_by_card(frames: list[pd.DataFrame]) -> pd.DataFrame:
 
     joined = pd.concat(parts, ignore_index=True)
 
+    joined["valor"] = joined["valor"].astype(float)
+    
     return joined.groupby("cartão", as_index=False)["valor"].sum()
 
 
