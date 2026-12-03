@@ -41,7 +41,9 @@ def test_insert_subscription_unknown_category(session):
 def test_list_subscriptions(session):
     _setup(session)
 
-    assert len(list_subscriptions(session)) == 2
+    assert len(list_subscriptions(session, date(2026, 1, 1))) == 3
+    assert len(list_subscriptions(session, date(2026, 12, 1))) == 3
+    assert len(list_subscriptions(session, date(2027, 1, 1))) == 2
 
 def _setup(session):
     categoria = insert_category(session, nome="Teste")
