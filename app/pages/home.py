@@ -36,7 +36,7 @@ total_month, monthly_income, current_balance = st.columns(3)
 
 frames = {
     "Purchases": load_purchases(date_filter, cards_filter, categorys_filter),
-    "Subscriptions": load_subscriptions(),
+    "Subscriptions": load_subscriptions(date_filter),
     "Expenses": load_expenses(date_filter)
 }
 
