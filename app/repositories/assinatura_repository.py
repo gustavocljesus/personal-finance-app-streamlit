@@ -20,7 +20,8 @@ def insert_subscription(session: Session, *, cartao_id, descricao, categoria_id,
         descricao=descricao,
         categoria_id=categoria_id,
         valor=valor,
-        data_inicio=data_inicio
+        data_inicio=data_inicio,
+        data_fim=data_fim
     )
 
     session.add(assinatura)
