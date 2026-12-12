@@ -92,9 +92,14 @@ docker compose up -d
 
 ### Seed (opcional)
 
-Popula o banco com cartões e categorias de exemplo:
+Popula o banco com dados de exemplo:
 
 ```bash
-docker compose cp sql/seed/seed.sql mysql:/tmp/seed.sql
-docker compose exec mysql sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE" < /tmp/seed.sql'
+docker compose up -d app-demo
+```
+
+Descarta a demo:
+
+```bash
+docker compose --profile demo rm -sf mysql-demo app-demo  
 ```
