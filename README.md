@@ -31,7 +31,7 @@ Funcionalidades:
 ├── docs/                  # Diagrama ER (DBML)
 ├── sql/
 │   ├── ddl/               # Criação das tabelas
-│   └── seed/              # Dados iniciais (cartões e categorias)
+│   └── seed/              # Dados de teste 
 ├── tests/                 # Testes unitários e de integração
 ├── .dockerignore
 ├── .env.example
